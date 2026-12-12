@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact cold archive compaction and bounded rehydration for multi-epoch height-32 leanXMSS verification",
+  "claim": "For arbitrary epoch batches and parent payloads, form distinct leanXMSS thInput requests per epoch. A compact archive pays one slot per distinct input ever restored. Each restore consumes one read and covers a half-open epoch interval of input- and start-dependent length. For any slot and read caps M,R, the minimum uncovered parent calls equal an attained natural-valued Bellman dual. A work cap is feasible iff every dual respects it. Against any maximizing dual, a legal schedule minimizes work iff every subset has tight residual cost after charging the complement's slots and reads.",
+  "novelty": "Repeated restores of one input share the archive slot but not the read charge. Overlapping leases serve a request only once. The proof gives an all-subsets equality test for every optimal certificate, not just tightness along a fixed enumeration of archive keys.",
+  "prior_art": [
+    {
+      "reference": "Post-quantum-signatures PR #779, RAM and NVMe checkpoint placement",
+      "relationship": "The objective here counts distinct uncovered epoch-input pairs with expiring restorations and a global read cap rather than elapsed time under overlapping I/O and replay."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-cold-archive-leases.json",
+    "reproduce": "Replay Main.compact from the artifact through the pinned full Lean verifier and semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, integral duality argument and Lean formalization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Offline parent Keccak call accounting only. Assumes trusted preexisting archive entries, free live storage during leases and supplied payload traces. Does not prove trace validity, verifier equivalence, security or efficient search.",
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Minimize over restricted schedules, extend by one input, then telescope the insertion inequalities on both sides of each subset cut."
+  }
+}
