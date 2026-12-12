@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact Keccak work for overlapping ranked prefetch queues with a global misprediction cap in height-32 leanXMSS batches",
+  "claim": "For any n batches of LeanXmss.LeafIndex, ordered forecasts, queue capacity Q and penalty allowance B, admit prefixes with adjacent lengths summing to at most Q. Demand is the union of the 32 parent domains per leaf. Each distinct prefetched domain outside demand consumes one penalty unit; each missing parent costs one online call. An online budget W is feasible iff every natural-valued potential satisfying the local inequalities has endpoint at most W. A potential and schedule attain the same optimum. All optimal schedules are exactly those tight at every transition. Total issued plus online work equals cold demand plus consumed penalty.",
+  "novelty": "A false forecast at the head can block a later hit, and admitting it competes for slots with both neighboring batches. The certificate remembers adjacent prefix length and unspent penalty together, without assuming diminishing returns or relaxing integral choices.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures #740 and #754",
+      "relationship": "Branch speculation and shared parent slots motivate the comparison. Here prefixes cannot skip entries, adjacent batches overlap in the queue, and the error budget spans the entire trace. The potential method itself is standard."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a layered minimum recurrence from the ranked queue constraints. Comparison limited to the supplied track digest and pinned definitions, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-overlap-ranked-prefetch.json",
+    "reproduce": "Run the policy v7 full Lean verifier on Main.queueFrontier with the pinned Lean 4.36 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted modeling, proof development and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Offline address accounting with ready correct inputs and one call per parent. Repeats occupy slots but coalesce within each epoch. No predictor guarantee, dependency scheduling, WOTS work or security result."
+}
