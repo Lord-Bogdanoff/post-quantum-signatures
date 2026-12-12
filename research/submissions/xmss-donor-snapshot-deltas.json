@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact Keccak work for height-32 leanXMSS verifier state sync with a donor snapshot and capped epoch deltas",
+  "claim": "For any sequence of leaf batches, start from batch zero's parent state. At each transition take the new distinct parent addresses absent from the preceding batch. A persistent donor snapshot S of at most B entries covers every reappearance; an incremental transfer D_t covers at most d_t remaining arrivals. Charge one local Keccak call per uncovered arrival. For every K, a schedule costs at most K iff every integer potential satisfying stop, skip and take inequalities starts at most K. Both extrema are attained. For the constructed potential, all optimal schedules are exactly those with flat value on every subset of S, tight stopping at S and maximal useful deltas throughout.",
+  "novelty": "A bootstrap entry can suppress several separated runs, but only epochs with residual deficits benefit. The dual tracks those clipped deficits rather than summing fixed per-address savings. The equality test works in every bootstrap order, including ties and unused capacity.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanXmss.treeFold; post-quantum-signatures #757 and #777",
+      "relationship": "Uses the pinned leaf domain and parent geometry. Instead of shard dissemination or partial header audits, studies persistent cross-node imports competing with per-transition transfers."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Eliminate delta decisions by finite subset selection, then factor disjoint bootstrap choices through truncated subtraction. Finite minimization supplies a matching Bellman certificate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-donor-snapshot-deltas.json",
+    "reproduce": "Replay Sync118.frontier with Lean 4.36 and the pinned policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Single fixed tree, consistent authenticated digests and available child inputs. Counts parent materialization only, not signature acceptance, WOTS+C, network authentication or runtime. No polynomial complexity claim."
+}
