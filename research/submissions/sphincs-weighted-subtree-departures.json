@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact multi-key leanSPHINCS subtree rebuild work under a hard weighted eviction budget",
+  "claim": "For arbitrary batches of key-index pairs, project every index through treeOfIndex at all pinned layers and share each full subtree once per epoch. Internal Keccak work equals 255 per distinct miss plus 768 per active key lacking its top tree. With M resident trees and arbitrary epoch- and address-dependent eviction fees, a work budget is feasible iff it dominates every integer potential at the initial cache and fee balance. One potential attains the frontier simultaneously for all horizons and starts. Every path conserves the fee ledger and attains a dual bound exactly when every traversed inequality is tight.",
+  "novelty": "The remaining eviction allowance is a hard resource rather than a scalar price on work. Admissions are demand-only, residents may persist across idle epochs, and two equal-size purges can have different future feasibility. A top-layer image identity reduces the heterogeneous charge to two cardinalities.",
+  "prior_art": [
+    {
+      "reference": "Track PR #733",
+      "relationship": "Belady stream eviction contrasts with simultaneous full-tree requests and a separate weighted deletion allowance."
+    },
+    {
+      "reference": "Track PR #755",
+      "relationship": "Nested refill partitions differ from a shared resident set with address-specific departure charges."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned layer projection and minimum path work by schedule extension. Comparison limited to the supplied track digest and pinned definitions; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-weighted-subtree-departures.json",
+    "reproduce": "Replay Main.frontier with the pinned Lean Policy v7 checkers and statement audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived the accounting model, top-tree bijection and integer optimality proof in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts internal binary hashes for full-tree rebuilds with leaves supplied, not WOTS, scratch space or end-to-end signing. Epochs run from n-1 down to zero. Equal entry slots, no terminal flush, offline existence only."
+}
