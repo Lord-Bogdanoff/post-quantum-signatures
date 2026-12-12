@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact proof bytes and Keccak work for sparse leanXMSS packet boundaries under a shared-node quota",
+  "claim": "For every sequence of height-32 LeanXmss leaf indices and budgets B,P,K, an ordered partition into independently authenticated packets spending at most B shared nodes, P sibling bytes and K tree calls exists iff every natural-valued terminal-zero potential obeying the packet inequalities starts at most K. Each packet charges each occupied parent once, and charges it against B if it spans multiple distinct leaves. For m distinct leaves and w calls its payload is 16(w+1-m) bytes. Whenever B and P are feasible a potential and partition attain equal work, and precisely the schedules using only tight transitions attain that value.",
+  "novelty": "Packet boundaries are decisions, not fixed windows. Repeated use of the same parent in different packets incurs separate charges. The dual retains both residual budgets and separates infeasible states by an artificial stopping price, without assuming regular epoch gaps or convexity.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures #716 and #732",
+      "relationship": "Single multiproof accounting and trusted path cuts motivate the packet costs. Here sharing ends at each selected boundary and no trusted cut is installed."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combined dyadic row telescoping with shortest path potentials on residual resources. Comparison limited to the supplied track digest and pinned definitions, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-sparse-packet-quota.json",
+    "reproduce": "Check Main.sparsePackets with the pinned policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design and Lean proof development.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Structural accounting for ordered packets with no interpacket reuse. Counts missing child digests and one tree Keccak call per occupied parent, not WOTS work, metadata, peak memory, cryptographic soundness or execution equivalence."
+}
