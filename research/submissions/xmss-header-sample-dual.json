@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact byte and Keccak budgets for multi-validator leanXMSS header sync with partial height-32 path audits",
+  "claim": "For n signature headers and any set A of sampled validator-level pairs, the pinned serialization minus paths costs H=1044n bytes. With B bytes and K Merkle calls, syncing a subset S costs H+16|S| and leaves |A| plus the sum of w=2^level-1 outside S in A. Joint feasibility is equivalent to B>=H and |A|+sum_A min(w,p)<=K+floor((B-H)/16)p for every natural price p. Whenever headers fit, a tight price and attaining schedule exist. All minimizers take every above-price slot, no below-price slot, and fill capacity unless price is zero.",
+  "novelty": "The top-k principle is classical. Here the actual leanXMSS serializer fixes residual capacity, and a single integer certificate classifies every optimal partial path download across arbitrary validator masks, including ties and slack. This differs from sharing a common Merkle branch or optimizing WOTS chain openings.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanXmss, SignatureFields.toBytes and Statement.HashSignatures, digestsPayload",
+      "relationship": "Provide the height, path type and byte layout; neither chooses samples to transmit under a byte cap."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived this audit model and certificate from the pinned serializer by counting strict and weak level sets at the least clearing price. No claim of priority for greedy selection."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-header-sample-dual.json",
+    "reproduce": "Replay HeaderAudit.frontier with the pinned Lean 4.36 full verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Independent spot checks with local child inputs and cached subtree leaves. Charge one parent hash per check and rebuild missing siblings without sharing. Excludes WOTS work, framing and mask signaling. Not full signature validation or a security guarantee."
+}
