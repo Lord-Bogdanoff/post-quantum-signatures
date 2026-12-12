@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact weighted leanSPHINCS batch guarantees under overlapping Keccak budgets and arbitrary credit loss",
+  "claim": "For nonempty tenant batches with valid layer words, the full-path tariff is 490 Keccak calls per signature. After any loss of at most f credits, a quota vector admits an injective allocation iff each tenant subset's demand fits its union of eligible credits minus f (truncated). The largest integral weighted round count is the minimum surviving capacity divided down by weighted work over nonempty subsets. The minimum is attained, positive rounds serve every tenant, and the theorem characterizes both saturated cuts and exactly which tenants cannot add one batch at the optimum.",
+  "novelty": "Eligibility can overlap arbitrarily: total budget and singleton guarantees miss intermediate coalitions. Projecting call subsets to tenants and choosing worst losses inside each cut gives a sharp robust dual without enumerating failure scenarios. A blocked extra batch can be certified even when the bottleneck has nonzero slack.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanSphincs and Statement.HashSignatures",
+      "relationship": "Supply the layer heights, FORS geometry, chain lengths and TargetSum.Valid used to derive the tariff."
+    },
+    {
+      "reference": "Mathlib.Combinatorics.Hall.Basic",
+      "relationship": "Supplies ordinary matching existence, not the robust tenant cuts or weighted batch frontier."
+    },
+    {
+      "reference": "Track PRs #714 and #724",
+      "relationship": "Lane calendars and shard duplication address different constraints from shared credit eligibility."
+    }
+  ],
+  "research_direction": "pqs_batch_accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned signature definitions and finite matching. Comparison limited to the supplied digest and module interfaces."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-robust-weighted-credits.json",
+    "reproduce": "Replay Main.frontier with the pinned Lean 4.36 full Lean checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Formulated the credit model and proved the allocation and obstruction theorems.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts logical calls, not permutations or time. No memoization or early exit. Allocation follows observed losses; no online or implementation refinement claim."
+}
