@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact mean and attained maximum subset coverage under leanSPHINCS FORS reuse",
+  "claim": "For every natural s, take s independent uniform leaf vectors at one FORS instance. The mean uncovered fraction in a tree is m=(1-1/1024)^s. The mean product of covered fractions over all 24 trees is (1-m)^24, at most (min(s,1024)/1024)^24. This last bound holds for each fixed history and is attained by assigning leaf i mod 1024 in every tree on draw i, starting at zero.",
+  "novelty": "One finite rational calculation on the pinned index types separates average exposure from maximal exposure. It factors the sum over full histories, not just a product of marginal estimates, and supplies a single prefix schedule valid before and after saturation.",
+  "prior_art": [
+    {
+      "reference": "Statement.LeanSphincs, Sphincs.ForsTreeIndex and Sphincs.ForsLeafIndex",
+      "relationship": "Supplies the ordinary FORS dimensions. The occupancy calculation uses those types, not the hypertree or chain parameters."
+    },
+    {
+      "reference": "Classical balls-in-bins occupancy and Bernoulli's inequality",
+      "relationship": "The scalar formula is standard. The proof counts missed leaves by exchanging finite sums, then tensors the exact mean and proves a matching deterministic envelope."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-reuse-coverage.json",
+    "reproduce": "Replay ForsReuse.sharp in the pinned Lean 4.36 environment with the Policy v7 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted construction of the finite experiment, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Coverage is the conditional success probability for one independent uniform target vector, including repeats. No claim about realizing chosen digests, instance selection, adaptive search, hash behavior or full signature security.",
+  "research_direction": "Subset resilience of ordinary FORS under repeated use",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct finite counting on pinned leaf histories and an explicit cyclic extremizer."
+  }
+}
