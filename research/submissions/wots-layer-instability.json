@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact compressed-oracle instability for adaptive WOTS+C forward reuse and leanSPHINCS layer-root merges",
+  "claim": "For a uniform finite answer type embedded in Sphincs.Encoding, tag keys as encoding or by hypertree layer. Mark distinct same-tag records with comparable valid encoding words or equal layer answers. Given n same-tag keys with distinct eligible answers and a spare key of that tag, instability at truncation n+1 equals n/|Y|. The displayed partial database flips exactly on the image of those n answers. The instantiation supplies the instability term for compressed query bounds. Two recorded paths from different starting values to one root mark the database if equal step keys imply equal current values.",
+  "novelty": "Combines forward-only target-sum reuse and layer merges in one label. Arbitrary database choices are covered without fixing the opening in advance or adding separate per-layer maxima. The sharpness witness works for either tag class.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.BinaryPartition and Instability",
+      "relationship": "Uses the uniform supremum representation; computes the exact input to the generic cross-block bound."
+    },
+    {
+      "reference": "wots-constant-sum-qrom-binding",
+      "relationship": "Unlike fixed-word chain binding, this concerns pairs selected from a recorded database and the layer path event."
+    }
+  ],
+  "research_direction": "Adaptive compressed-oracle signature binding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reduce comparable valid words by strict sum monotonicity. Bound all changing answers by stored values, then place distinct admissible answers in a single tag class to attain the bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-layer-instability.json",
+    "reproduce": "Check Binding.adaptive with the pinned Lean 4.36 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design and Lean formalization of the joint label, witness and path reduction."
+  },
+  "limitations": "Sharpness is for instability, not operator norm or forgery probability. Assumes recorded paths and an injective answer encoding. No Keccak instantiation, decompression or complete adaptive SUF-CMA game."
+}
